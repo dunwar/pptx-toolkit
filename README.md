@@ -63,7 +63,7 @@ Run `pptx-toolkit --help`, `pptx-toolkit merge --help` or `pptx-toolkit compress
 
 ## Prefer a no-code version?
 
-Prefer no-code? The same tools run free in your browser at https://aippt.org/merge-ppt and https://aippt.org/compress-ppt — no sign-up, no watermark. Files are processed locally in the browser there, too.
+Prefer no-code? The same tools run free in your browser at https://aippt.org/merge-ppt and https://aippt.org/compress-ppt — no sign-up, no watermark. Files are processed locally in the browser there, too. Public benchmark data for the compressor (16 decks / 20 runs, table + CSV): https://aippt.org/benchmark.
 
 ## Limitations
 
