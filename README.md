@@ -61,6 +61,31 @@ PNG images with transparency stay PNG (downscaled and optimized); opaque PNGs, B
 
 Run `pptx-toolkit --help`, `pptx-toolkit merge --help` or `pptx-toolkit compress --help` for the full reference.
 
+## MCP server (for AI agents)
+
+With the `[mcp]` extra, pptx-toolkit also runs as a local
+[Model Context Protocol](https://modelcontextprotocol.io/) stdio server
+exposing `merge_pptx` and `compress_pptx` tools — still fully local, files
+are never uploaded:
+
+```bash
+pip install "pptx-toolkit[mcp]"
+pptx-toolkit-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "pptx-toolkit": {
+      "command": "uvx",
+      "args": ["--from", "pptx-toolkit[mcp]", "pptx-toolkit-mcp"]
+    }
+  }
+}
+```
+
+An agent skill description lives in [SKILL.md](SKILL.md).
+
 ## Prefer a no-code version?
 
 Prefer no-code? The same tools run free in your browser at https://aippt.org/merge-ppt and https://aippt.org/compress-ppt — no sign-up, no watermark. Files are processed locally in the browser there, too. Public benchmark data for the compressor (16 decks / 20 runs, table + CSV): https://aippt.org/benchmark.
