@@ -88,9 +88,13 @@ function findPython() {
   return null;
 }
 
-/** True when the pptx_toolkit package is importable by this Python. */
+/**
+ * True when `python -m pptx_toolkit` would work. Probes __main__
+ * specifically: releases before __main__.py was added import fine as a
+ * package but cannot be executed with -m.
+ */
 function moduleInstalled(python) {
-  const probe = spawnSync(python, ['-c', 'import pptx_toolkit'], {
+  const probe = spawnSync(python, ['-c', 'import pptx_toolkit.__main__'], {
     stdio: 'ignore',
   });
   return !probe.error && probe.status === 0;
@@ -170,29 +174,26 @@ function main() {
       stdio: 'inherit',
     });
   }
-  if (install.error || install.status !== 0) {
-    // PEP 668 externally-managed Python: use a private venv instead.
-    console.error(
-      'pptx-toolkit: pip would not install into this Python; ' +
-        `falling back to a private venv at ${managedVenvDir()} ...`
-    );
-    if (!installIntoManagedVenv(python)) {
-      console.error(
-        'pptx-toolkit: automatic install failed. Install it manually ' +
-          'with one of:\n' +
-          `  ${python} -m pip install --user ${PACKAGE_SPEC}\n` +
-          `  pipx install ${PACKAGE_SPEC}`
-      );
-      process.exit(1);
-    }
+  if (!install.error && install.status === 0) {
+    tryRun(python);
   }
 
-  tryRun(python);
+  // pip refused (PEP 668 externally-managed Python), or it installed
+  // somewhere not runnable from here (script dir off PATH, pre-__main__
+  // release): fall back to a private venv and retry.
+  console.error(
+    'pptx-toolkit: falling back to a private venv at ' +
+      `${managedVenvDir()} ...`
+  );
+  if (installIntoManagedVenv(python)) {
+    tryRun(python);
+  }
 
   console.error(
-    'pptx-toolkit: installed, but still not runnable. Check that your ' +
-      'Python user-scripts directory is on PATH, or run it directly:\n' +
-      `  ${python} -m pptx_toolkit ${args.join(' ')}`
+    'pptx-toolkit: automatic install failed. Install it manually ' +
+      'with one of:\n' +
+      `  ${python} -m pip install --user ${PACKAGE_SPEC}\n` +
+      `  pipx install ${PACKAGE_SPEC}`
   );
   process.exit(1);
 }
