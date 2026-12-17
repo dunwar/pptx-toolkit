@@ -1,5 +1,7 @@
 # pptx-toolkit
 
+<!-- mcp-name: io.github.dunwar/pptx-toolkit -->
+
 A tiny command-line toolkit for PowerPoint files: **merge** several `.pptx` decks into one, and **compress** a deck by shrinking the images embedded in it.
 
 No GUI, no uploads, no account — just two small commands that run locally on your own files.
