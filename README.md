@@ -88,6 +88,32 @@ pptx-toolkit-mcp
 
 An agent skill description lives in [SKILL.md](SKILL.md).
 
+## GitHub Action
+
+Use it in a workflow to merge or compress decks in CI:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: dunwar/pptx-toolkit@v0.2.1
+  with:
+    args: merge part1.pptx part2.pptx -o combined.pptx
+```
+
+The `args` input is passed straight to the CLI, so
+`args: compress deck.pptx -o deck-small.pptx` works too. An optional
+`version` input selects the PyPI release to install (default `0.2.1`).
+
+## npm
+
+A thin Node wrapper (Node 18+, still needs Python 3.10+ on `PATH`; it
+installs the Python package on first run if needed) lives in
+[`npm/`](npm/):
+
+```bash
+npx pptx-toolkit merge part1.pptx part2.pptx -o combined.pptx
+npx pptx-toolkit compress keynote.pptx -o keynote-small.pptx
+```
+
 ## Prefer a no-code version?
 
 Prefer no-code? The same tools run free in your browser at https://aippt.org/merge-ppt and https://aippt.org/compress-ppt — no sign-up, no watermark. Files are processed locally in the browser there, too. Public benchmark data for the compressor (16 decks / 20 runs, table + CSV): https://aippt.org/benchmark.

@@ -1,0 +1,35 @@
+{
+  "name": "pptx-toolkit",
+  "version": "0.2.1",
+  "description": "Merge PPTX decks and compress the images embedded in them, from the command line. A thin Node wrapper around the Python pptx-toolkit package.",
+  "homepage": "https://aippt.org/merge-ppt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dunwar/pptx-toolkit.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/dunwar/pptx-toolkit/issues"
+  },
+  "license": "MIT",
+  "author": "Jimmy",
+  "bin": {
+    "pptx-toolkit": "bin/pptx-toolkit.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "merge",
+    "compress",
+    "slides",
+    "presentation",
+    "cli"
+  ]
+}
