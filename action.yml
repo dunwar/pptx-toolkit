@@ -1,0 +1,44 @@
+name: "pptx-toolkit: merge & compress PPTX"
+description: "Merge several PPTX decks into one, or compress a deck by shrinking its embedded images, locally in your workflow."
+author: "Jimmy"
+
+inputs:
+  args:
+    description: >-
+      Arguments passed to the pptx-toolkit CLI, for example
+      "merge part1.pptx part2.pptx -o combined.pptx" or
+      "compress deck.pptx -o deck-small.pptx".
+    required: true
+  version:
+    description: "Version of the pptx-toolkit package to install from PyPI."
+    required: false
+    default: "0.2.1"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install pptx-toolkit
+      shell: bash
+      env:
+        PPTX_TOOLKIT_VERSION: ${{ inputs.version }}
+      run: python -m pip install "pptx-toolkit==${PPTX_TOOLKIT_VERSION}"
+
+    - name: Run pptx-toolkit
+      shell: bash
+      env:
+        PPTX_TOOLKIT_ARGS: ${{ inputs.args }}
+      # The unquoted expansion is intentional: it word-splits the args
+      # string into separate CLI arguments. `set -f` disables globbing so
+      # file patterns in args are passed through untouched.
+      run: |
+        set -f
+        pptx-toolkit $PPTX_TOOLKIT_ARGS
+
+branding:
+  icon: "layers"
+  color: "blue"
