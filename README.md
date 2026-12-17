@@ -4,7 +4,7 @@
 
 A tiny command-line toolkit for PowerPoint files: **merge** several `.pptx` decks into one, and **compress** a deck by shrinking the images embedded in it.
 
-No GUI, no uploads, no account — just two small commands that run locally on your own files.
+No uploads, no account — two small commands (plus an optional desktop GUI) that run locally on your own files.
 
 ## Features
 
@@ -113,6 +113,41 @@ installs the Python package on first run if needed) lives in
 npx pptx-toolkit merge part1.pptx part2.pptx -o combined.pptx
 npx pptx-toolkit compress keynote.pptx -o keynote-small.pptx
 ```
+
+## Desktop app (GUI)
+
+Prefer clicking to typing? Download the desktop build for your OS from
+the [latest GitHub Release](https://github.com/dunwar/pptx-toolkit/releases/latest)
+— no Python needed:
+
+| OS | Asset | Run |
+| --- | --- | --- |
+| Windows | `pptx-toolkit-desktop-windows.zip` | Unzip, run `pptx-toolkit-desktop.exe` |
+| macOS | `pptx-toolkit-desktop-macos.zip` | Unzip, open `pptx-toolkit-desktop.app` |
+| Linux | `pptx-toolkit-desktop-linux.zip` | Unzip, `chmod +x pptx-toolkit-desktop`, run it |
+
+The window has **Merge decks** (add decks, reorder, pick the output) and
+**Compress deck** (max image dimension + JPEG quality) tabs, using the
+exact same merge/compress logic as the CLI. Files are processed locally
+and never uploaded.
+
+The builds are unsigned, so Windows SmartScreen may warn ("More info" →
+"Run anyway") and macOS Gatekeeper may require right-click → "Open" the
+first time. Prefer to build it yourself, or run the GUI from source?
+
+```bash
+pip install .            # from a clone of this repo
+pptx-toolkit-gui         # or: python -m pptx_toolkit.gui
+
+pip install pyinstaller  # build the standalone app yourself
+pyinstaller --onefile --windowed --name pptx-toolkit-desktop desktop_main.py
+```
+
+> Disclosure: this tool is made by the team behind
+> [AIPPT.org](https://aippt.org). Prefer no install at all? The same
+> tools run free in your browser — [merge PPT](https://aippt.org/merge-ppt)
+> and [compress PPT](https://aippt.org/compress-ppt) — no sign-up, no
+> watermark, processed locally in the browser.
 
 ## Prefer a no-code version?
 
