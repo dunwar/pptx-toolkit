@@ -1,5 +1,5 @@
 site_name: pptx-toolkit
-site_description: A tiny command-line toolkit for PowerPoint files: merge decks and compress embedded images.
+site_description: "A tiny command-line toolkit for PowerPoint files: merge decks and compress embedded images."
 repo_url: https://github.com/dunwar/pptx-toolkit
 docs_dir: docs
 theme:
